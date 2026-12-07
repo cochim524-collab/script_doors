@@ -159,7 +159,10 @@ function Module.Init(ctx)
             else
                 local Range = (Cfg.Ranges[Entity.Name] or 0) * Cfg.RangeMul
                 local Part = Entity:IsA("BasePart") and Entity or Entity:IsA("Model") and (Entity.PrimaryPart or Entity:FindFirstChildWhichIsA("BasePart", true)) or nil
-                if Part then
+                if Kind == "Ambush" then
+                    Found, FoundKind = Entity, Kind
+                    FoundDist = Part and LocalPlayer:DistanceFromCharacter(Part.Position) or 0
+                elseif Part then
                     local Dist = LocalPlayer:DistanceFromCharacter(Part.Position)
                     local T = RushTrack[Entity]
                     if not T then T = { Dist = Dist, Away = 0 }; RushTrack[Entity] = T end
